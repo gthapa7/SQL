@@ -1,67 +1,82 @@
-# SQL Projects Repository
+# SQL Analysis Portfolio
 
-Welcome to my **SQL Projects Repository**, where I have documented and practiced with various SQL scenarios and datasets to build my skills and understanding of database management and query languages.
+Practical SQL analysis on retail sales and job-market trends with reproducible queries and documented results.
 
----
+## Objective
 
-## 🔄 Repository Overview
+Use real-world datasets to analyze retail performance and labor-market signals, then summarize insights that support data-driven decision-making.
 
-This repository is aimed at **students** or aspiring database professionals looking to explore and learn SQL using real-world examples and practice questions. It contains:
+## Approach
 
-1. **Structured Query Language (SQL) Scripts**: Practice queries ranging from basic to intermediate.
-2. **Sample Datasets**: Realistic, CSV file formats for hands-on practice or for data exploration.
+- Load CSVs into a local database.
+- Validate schema and clean missing records.
+- Build reusable queries for aggregation, ranking, and trend analysis.
+- Capture key outputs and summarize insights.
 
----
+## Key Insights
 
-## 📜 Contents
+- Total retail sales were 911,720 across 2,000 transactions.
+- Electronics was the top category by sales (313,810 total sales).
+- Monthly retail sales peaked in 2022-12 (72,880) and were lowest in 2022-02 (16,110).
+- Austin had the highest average job postings (2,798.18).
+- Unemployment rate ranged by 13.0 points across the dataset.
 
-### 1. SQL Practice Scripts
+## Results Artifacts
 
-- `top100 questions basic to intermediate.sql`:
-  - A set of structured queries focusing on selection, filtering, and manipulation tasks using a mock retail sales dataset.
+- data/retail_sales_monthly.csv
+- data/retail_category_summary.csv
+- data/job_trends_location_summary.csv
+- docs/retail_sales_monthly.png
+- docs/job_postings_top10.png
 
-- `job_trends.sql`:
-  - Advanced querying practices like subqueries, aggregations, and real-life analytical problems based on job market trends.
+## Structure
 
----
+```
+.
+data/
+   job_trends.csv
+   retail_sales.csv
+docs/
+   SETUP.md
+sql/
+   job_trends.sql
+   retail_sales_top100.sql
+```
 
-### 2. Datasets
+## Datasets
 
-- `retail_sales.csv`: Mock retail sales dataset containing columns like transactions, sale date/time, product categories, and customer demographics.
-- `job_trends copy.csv`: A job trends dataset, with data on locations, job postings, in-demand skills, and unemployment rates.
+### retail_sales.csv
 
----
+Columns: `transactions_id`, `sale_date`, `sale_time`, `customer_id`, `gender`, `age`, `category`, `quantity`, `price_per_unit`, `cogs`, `total_sale`.
 
-## 🧑‍🎓 How to Use the Repository
+### job_trends.csv
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/gthapa7/SQL.git
-   ```
+Columns: `id`, `date`, `location`, `unemployment_rate`, `job_postings`, `in_demand_skills`, `average_age`, `college_degree_percentage`.
 
-2. **Explore the Contents**:
-   - Start by reading the datasets to understand the schema.
-   - Try out some sample queries from the provided `.sql` scripts.
+## SQL Scripts
 
-3. **SQL Practice**:
-   - Execute SQL queries using any SQL-supported ecosystem such as MySQL, PostgreSQL, or SQLite.
+- `sql/retail_sales_top100.sql`: 100 structured questions and solutions (basic to intermediate).
+- `sql/job_trends.sql`: advanced querying (subqueries, window functions, analytics patterns).
 
-4. **Objectives**:
-   - Strengthen your logical reasoning and analytic query skills.
+## Skills and Tools
 
----
+- SQL (joins, window functions, subqueries, aggregates)
+- Data cleaning and validation
+- Trend analysis and ranking
+- MySQL or PostgreSQL (examples included)
 
-## 📈 Highlights
+## Quick Start
 
-- Focuses on real-world applications like jobs and retail analytics.
-- Includes detailed commentary to guide new learners through each query.
+1. Load the CSVs into your database (MySQL, Postgres, or SQLite).
+2. Run the scripts in the `sql/` folder.
 
----
+Setup notes and copy-paste import commands are in [docs/SETUP.md](docs/SETUP.md).
 
-## 🏅 Why This Project
+Results and charts are summarized in [docs/RESULTS.md](docs/RESULTS.md).
 
-This project is designed to provide **real-world SQL practice** for students, beginners, and anyone interested in **database management**. By working through the provided practice scenarios, users can develop the skills essential for data-driven decision-making.
+## Notes
 
----
+- Most queries are MySQL-friendly. For Postgres or SQLite, adjust date/time functions as needed.
+- If you spot a bug or have improvements, open a PR or issue.
 
-Enjoy exploring the repository and honing your SQL skills!
+Enjoy exploring the queries and building your SQL skills.
